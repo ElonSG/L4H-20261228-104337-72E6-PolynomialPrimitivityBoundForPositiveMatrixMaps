@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d942adf67cbe15353a59ca0f958782f141182a3c415867b7015b91cf170d412d",
-      "source": {
-        "revision": "f46552c51bf66964b9145dd75030a00a5f45d287",
-        "path": "README.md",
-        "sha256": "1944441b6e077af5a2a724251a3e5bfe6c9a25c3366217bb4f26797135c4f6ad",
-        "authors": [
-          "Guillaume Aubrun"
-        ],
-        "locator": "Section 12.2, item (1), page 59, final sentence, polynomial bound",
-        "prior_credit": "Aubrun and Bai separated the positive and completely positive cases in dimension two. Vats credits Aubrun with the general question and gives a finite bound in every dimension and growth estimates under extra assumptions."
-      },
       "reading": {
         "en": {
           "statement": "Is there a positive integer $C$ and a nonnegative integer $r$ such that, for every integer $d\\ge 6$, every primitive positive complex linear map on $M_d(\\mathbb C)$ has primitivity index at most $C d^r$?",
@@ -35,7 +23,43 @@
           "title": "复矩阵正映射本原指数的多项式上界",
           "value": "答案将判明，从六维起，能否用同一个多项式控制映射将所有非零半正定矩阵送入正定锥所需的迭代次数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Five is excluded and six included. A rank one projection shows that iteration zero cannot suffice. The test excludes the zero input. The zero map is positive and fails primitivity at the identity for every positive iterate.",
+        "correspondence": {
+          "conclusion": "A single positive integer coefficient and a single nonnegative integer degree work simultaneously in every dimension at least six.",
+          "correspondence": "A supremum is bounded exactly when every index is bounded. The minimum good iterate is at most a bound exactly when some good iterate lies within it. The iterate precedes the input quantifier. On positive dimensions a polynomial is bounded above by its leading power times a positive integer exceeding the sum of the absolute coefficients. Conversely the monomial itself is a polynomial.",
+          "definitions": "Section 1 defines the maximum as a supremum over all primitive positive maps. A positive map preserves positive semidefiniteness. The index is the first positive iterate sending every nonzero positive semidefinite matrix to a positive definite matrix.",
+          "hypotheses": "The maps are complex linear on full square matrix algebras. The heading points to a difficult remaining class. The supremum in the question uses the unrestricted definition from page two. Complete positivity, decomposability, scaling, trace preservation and preservation of the identity are never assumed.",
+          "reviewer": "site-review-wxMKmkRWwFKcxKsAQbKFeFWotlFnh26iW4ND8MqukiU",
+          "scope": "This point treats the arbitrary degree question. The parenthetical degree two case has its own point.",
+          "source_statement": "Item one asks whether the maximal exponent of the complex positive semidefinite cone has a polynomial upper bound for dimensions at least six."
+        },
+        "dependencies": "Mathlib matrix positivity, complex order, linear maps and function iteration. Section 1 gives the index convention. Theorem 7.1 and Corollary 7.2 give finiteness in each fixed dimension.",
+        "domains": "Natural dimensions starting at six, complex matrices indexed by Fin d, complex linear endomorphisms and positive integer iterates. Matrix positivity uses the complex order on real values of Hermitian forms.",
+        "evidence": {
+          "audit_sha256": "4406059bff067793685318739f885ff5ee0b56e1895424139275c59f2c8888e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7855d54d9f436ff285e67e0f6232e091072be7263a3bda86e588b6716b4bd836"
+        },
+        "nonvacuity": "The map taking a matrix to its trace times the identity is complex linear and works in one step because a nonzero positive semidefinite matrix has strictly positive trace. The identity map fails on a rank one projection.",
+        "preparer": "site-publication-f46552c51bf66964b9145dd75030a00a5f45d287",
+        "reviewer": "site-review-wxMKmkRWwFKcxKsAQbKFeFWotlFnh26iW4ND8MqukiU",
+        "source_sha256": "1944441b6e077af5a2a724251a3e5bfe6c9a25c3366217bb4f26797135c4f6ad",
+        "target_digest": "d942adf67cbe15353a59ca0f958782f141182a3c415867b7015b91cf170d412d"
+      },
+      "source": {
+        "authors": [
+          "Guillaume Aubrun"
+        ],
+        "locator": "Section 12.2, item (1), page 59, final sentence, polynomial bound",
+        "path": "README.md",
+        "prior_credit": "Aubrun and Bai separated the positive and completely positive cases in dimension two. Vats credits Aubrun with the general question and gives a finite bound in every dimension and growth estimates under extra assumptions.",
+        "revision": "f46552c51bf66964b9145dd75030a00a5f45d287",
+        "sha256": "1944441b6e077af5a2a724251a3e5bfe6c9a25c3366217bb4f26797135c4f6ad"
+      },
+      "state": "ready",
+      "target_digest": "d942adf67cbe15353a59ca0f958782f141182a3c415867b7015b91cf170d412d"
     }
   }
 }
