@@ -10,7 +10,6 @@ insertion by Cauchy-Schwarz. A linear section on the stable range extends the
 orbit past the originally observed interval.
 -/
 open LinearMap Module
-noncomputable section
 namespace PositiveOrbit
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
@@ -103,7 +102,7 @@ theorem retract {T R : End ℂ V} {D : ℕ} (hD : D = finrank ℂ V)
       End.ker_pow_eq_ker_pow_finrank_of_le (show finrank ℂ V ≤ a by omega)]
   rwa [hk, mem_ker, map_sub, sub_eq_zero] at hp
 
-def move (T R : End ℂ V) : End ℂ (End ℂ V) :=
+noncomputable def move (T R : End ℂ V) : End ℂ (End ℂ V) :=
   (LinearMap.mulLeft ℂ R).comp (LinearMap.mulRight ℂ T)
 
 omit [FiniteDimensional ℂ V] in
@@ -117,15 +116,13 @@ theorem move_apply (T R A : End ℂ V) (j : ℕ) (x : V) :
     rw [ih, pow_succ' R, pow_succ T, End.mul_apply, End.mul_apply]
 
 end PositiveOrbit
-end
 
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 open Matrix Module
-noncomputable section
 namespace PositiveOrbit
 variable {d : ℕ}
 
-def evalVec (y : Fin d → ℂ) : SquareMatrix d →ₗ[ℂ] ℂ where
+noncomputable def evalVec (y : Fin d → ℂ) : SquareMatrix d →ₗ[ℂ] ℂ where
   toFun X := star y ⬝ᵥ X *ᵥ y
   map_add' X Y := by rw [Matrix.add_mulVec, dotProduct_add]
   map_smul' c X := by rw [Matrix.smul_mulVec, dotProduct_smul]; rfl
@@ -152,7 +149,6 @@ theorem stays_positive (T : End ℂ (SquareMatrix d))
     exact hp _ ih
 
 end PositiveOrbit
-end
 
 open scoped ComplexOrder
 open Matrix Module LinearMap
